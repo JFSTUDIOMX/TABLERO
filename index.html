@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tablero Pro - Adaptable Completo</title>
+    <title>Tablero Pro - Diseño Moderno</title>
+    <!-- Iconos y Fuentes -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght=400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     
     <style>
         /* === PALETA DE COLORES Y VARIABLES === */
@@ -17,6 +18,7 @@
             --neon-orange: #ff5722;
             --neon-yellow: #ffeb3b;
             --neon-pink: #ff0055;
+            --neon-green: #00e676;
             --text-light: #c5c6c7;
         }
 
@@ -29,9 +31,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            padding: 15px;
-            overflow-x: hidden;
+            height: 100vh;
+            overflow: hidden;
         }
 
         .dseg { font-family: 'DSEG7 Classic', sans-serif; font-style: italic; line-height: 1; }
@@ -41,12 +42,13 @@
             width: 100%;
             height: 100%;
             max-width: 1200px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
 
-        /* === BARRA SUPERIOR (DISEÑO ESCRITORIO ORIGINAL) === */
+        /* === BARRA SUPERIOR (TIEMPO GENERAL Y CONTROLES) === */
         .header {
             display: flex;
             justify-content: space-between;
@@ -92,12 +94,11 @@
         .period-box span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; }
         .period-val { font-size: 2.5rem; color: white; font-weight: 900; }
 
-        /* === ARENA CENTRAL (HORIZONTAL POR DEFECTO PARA LAPTOP) === */
+        /* === ZONA CENTRAL === */
         .arena {
             display: flex;
-            flex-direction: row; /* Horizontal en PC */
-            gap: 15px;
             flex: 1;
+            gap: 15px;
         }
 
         .team-panel {
@@ -113,21 +114,14 @@
             position: relative;
         }
 
+        /* Colores por equipo */
         .team-1 { border-top: 5px solid var(--neon-blue); }
         .team-2 { border-top: 5px solid var(--neon-orange); }
         
         .team-1 .score-val { color: var(--neon-blue); text-shadow: 0 0 15px rgba(102,252,241,0.4); }
         .team-2 .score-val { color: var(--neon-orange); text-shadow: 0 0 15px rgba(255,87,34,0.4); }
 
-        .team-header-row { width: 100%; text-align: center; }
         .team-name { font-size: 2rem; font-weight: 900; outline: none; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
-        
-        .score-display-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
         .score-val { font-size: 8rem; margin: 10px 0; }
 
         .points-controls {
@@ -149,18 +143,7 @@
         }
         .btn-point:active { background: #333; transform: translateY(2px); }
 
-        /* Contenedor de faltas en laptop (Abajo, fuera de los paneles de equipos) */
-        .desktop-footer-only {
-            display: flex;
-            gap: 15px;
-        }
-
-        /* Contenedor de faltas integrado para móvil (Oculto en PC) */
-        .team-footer-stats {
-            display: none;
-        }
-
-        /* Reloj de Posesión Central (Laptop) */
+        /* Reloj de Posesión (24s) */
         .shot-clock-panel {
             width: 220px;
             background: #111;
@@ -183,23 +166,51 @@
             width: 100%;
         }
         .btn-shot {
-            background: #2a2a2a; color: white; border: none;
-            padding: 10px; border-radius: 8px; font-weight: bold; font-size: 0.9rem;
+            background: #2a2a2a;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
         }
         .btn-shot:active { background: #555; }
         
+        /* Botones de control del panel de posesión */
         .btn-shot-reset, .btn-shot-pause, .btn-shot-resume {
             grid-column: span 2;
-            color: white; border: none; padding: 9px; border-radius: 8px;
-            font-weight: 900; text-transform: uppercase; font-size: 0.8rem;
-            letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 8px;
+            color: white;
+            border: none;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
+        
         .btn-shot-reset { background: var(--neon-pink); }
-        .btn-shot-pause { background: #d32f2f; }
-        .btn-shot-resume { background: #2e7d32; }
-        .btn-shot-reset:active, .btn-shot-pause:active, .btn-shot-resume:active { opacity: 0.8; }
+        .btn-shot-reset:active { opacity: 0.8; }
 
-        /* === BARRA INFERIOR ORIGINAL (LAPTOP) === */
+        .btn-shot-pause { background: #d32f2f; }
+        .btn-shot-pause:active { opacity: 0.8; }
+
+        /* NUEVO BOTÓN DE REANUDAR TODO */
+        .btn-shot-resume { background: #2e7d32; }
+        .btn-shot-resume:active { opacity: 0.8; }
+
+        /* === BARRA INFERIOR (FALTAS) === */
+        .footer {
+            display: flex;
+            gap: 15px;
+        }
+
         .stats-panel {
             flex: 1;
             background: var(--panel-bg);
@@ -209,17 +220,21 @@
             justify-content: space-between;
             align-items: center;
         }
+
         .stat-group { display: flex; align-items: center; gap: 15px; }
         .stat-label { font-size: 1rem; font-weight: bold; color: #aaa; text-transform: uppercase;}
+        
         .foul-controls { display: flex; align-items: center; gap: 10px; }
         .foul-val { font-size: 2.5rem; color: var(--neon-yellow); width: 40px; text-align: center;}
+        
         .btn-tiny {
             background: #333; color: white; border: none;
             width: 30px; height: 30px; border-radius: 5px; cursor: pointer; font-weight: bold;
         }
         .btn-tiny:active { background: #555; }
+
         .timeouts { display: flex; gap: 8px; }
-        .dot { width: 15px; height: 15px; background: var(--neon-yellow); border-radius: 50%; cursor: pointer; box-shadow: 0 0 5px rgba(255,235,59,0.5);}
+        .dot { width: 15px; height: 15px; background: var(--neon-yellow); border-radius: 50%; cursor: pointer; transition: 0.3s; box-shadow: 0 0 5px rgba(255,235,59,0.5);}
         .dot.used { background: #333; box-shadow: none; }
 
         /* === MODAL DE EDICIÓN === */
@@ -235,99 +250,50 @@
         .form-row { display: flex; justify-content: space-between; margin-bottom: 15px; align-items: center;}
         .form-row input { background: #111; color: #fff; border: 1px solid #444; padding: 10px; border-radius: 8px; width: 80px; text-align: center; font-size: 1.2rem;}
         .modal-btns { display: flex; gap: 10px; margin-top: 25px; }
-        .modal-btns button { flex: 1; padding: 12px; font-size: 1.1rem; border: none; border-radius: 8px; font-weight: bold;}
+        .modal-btns button { flex: 1; padding: 12px; font-size: 1.1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;}
         .btn-save { background: var(--neon-blue); color: #000; }
         .btn-cancel { background: #444; color: white; }
 
-
-        /* ================================================================= */
-        /* === REGLAS EXCLUSIVAS PARA TELÉFONOS (PANTALLAS VERTICALES) === */
-        /* ================================================================= */
-        @media (max-width: 768px) {
-            body { align-items: flex-start; padding: 10px; }
-            
-            .scoreboard-app { max-width: 480px; }
-
-            /* Reloj principal más compacto */
-            .game-time { font-size: 3.2rem; }
-            .period-box { padding: 2px 10px; }
-            .period-val { font-size: 1.5rem; }
-            .btn-icon { width: 44px; height: 44px; font-size: 1rem; }
-
-            /* Cambiar la arena a orden vertical */
-            .arena {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            /* Paneles de Equipos optimizados para filas */
-            .team-panel {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 12px;
-                border-top: none;
-                border-left: 5px solid;
-            }
-            .team-1 { border-left-color: var(--neon-blue); }
-            .team-2 { border-left-color: var(--neon-orange); }
-
-            .team-header-row { text-align: left; margin-bottom: 4px;}
-            .team-name { font-size: 1.4rem; letter-spacing: 1px; }
-
-            /* Puntos a la izquierda, botones a la derecha */
-            .score-display-wrapper {
-                flex-direction: row;
-                justify-content: space-between;
-                gap: 15px;
-            }
-            .score-val { font-size: 4.8rem; margin: 0; min-width: 110px; text-align: center;}
-            
-            .points-controls {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 6px;
-                flex: 1;
-            }
-            .btn-point { padding: 10px 0; font-size: 1rem; border-radius: 6px; }
-
-            /* Mover la Posesión en tamaño móvil */
-            .shot-clock-panel {
-                width: 100%;
-                padding: 10px;
-            }
-            .shot-time { font-size: 3.8rem; }
-            .btn-shot, .btn-shot-reset, .btn-shot-pause, .btn-shot-resume { padding: 8px; font-size: 0.75rem; }
-
-            /* Ocultar barra inferior de PC y activarla dentro de cada equipo */
-            .desktop-footer-only { display: none !important; }
-            
-            .team-footer-stats {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-top: 10px;
-                padding-top: 8px;
-                border-top: 1px solid #2a3644;
-            }
-            .stat-label { font-size: 0.75rem; }
-            .foul-val { font-size: 1.8rem; width: 25px; }
-            .btn-tiny { width: 28px; height: 28px; }
-            .dot { width: 12px; height: 12px; }
+        /* === RESPONSIVE === */
+        @media (max-width: 900px) {
+            .game-time { font-size: 3.5rem; }
+            .score-val { font-size: 5rem; }
+            .shot-time { font-size: 3rem; }
+            .team-name { font-size: 1.5rem; }
+            .shot-clock-panel { width: 160px; padding: 8px; }
+            .btn-shot, .btn-shot-reset, .btn-shot-pause, .btn-shot-resume { padding: 6px; font-size: 0.7rem; }
         }
+        /* === CELULAR EN MODO HORIZONTAL AUTOMÁTICO === */
+@media screen and (max-width: 900px) and (orientation: portrait) {
 
-        /* Ajustes extremos móviles de 350px o menos */
-        @media (max-width: 360px) {
-            .game-time { font-size: 2.6rem; }
-            .score-val { font-size: 3.8rem; min-width: 85px; }
-            .shot-time { font-size: 3.2rem; }
-            .team-name { font-size: 1.1rem; }
-        }
+    html, body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    body {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: rotate(90deg);
+        transform-origin: center center;
+        width: 100vh;
+        height: 100vw;
+    }
+
+    .scoreboard-app {
+        width: 100vh;
+        height: 100vw;
+    }
+}
     </style>
 </head>
 <body>
 
     <div class="scoreboard-app" id="board">
         
+        <!-- === HEADER (TIEMPO) === -->
         <div class="header">
             <div class="control-group">
                 <button class="btn-icon" onclick="resetGame()" title="Reiniciar Partido"><i class="fas fa-undo"></i></button>
@@ -344,44 +310,26 @@
 
             <div class="control-group">
                 <button class="btn-icon" onclick="openModal()" title="Editar Tablero"><i class="fas fa-pencil-alt"></i></button>
-                <button class="btn-icon" onclick="flashScreen('rgba(255,255,255,0.4)')" title="Bocina"><i class="fas fa-bullhorn"></i></button>
+                <button class="btn-icon" onclick="flashScreen('rgba(255,255,255,0.7)')" title="Hacer Sonar Bocina"><i class="fas fa-bullhorn"></i></button>
             </div>
         </div>
 
+        <!-- === ARENA CENTRAL === -->
         <div class="arena">
             
+            <!-- Equipo L (Local) -->
             <div class="team-panel team-1">
-                <div class="team-header-row">
-                    <div class="team-name" contenteditable="true">LOCAL</div>
-                </div>
-                <div class="score-display-wrapper">
-                    <div class="dseg score-val" id="score-1">0</div>
-                    <div class="points-controls">
-                        <button class="btn-point" onclick="addPoints(1, 1)">+1</button>
-                        <button class="btn-point" onclick="addPoints(1, -1)">-1</button>
-                        <button class="btn-point" onclick="addPoints(1, 2)">+2</button>
-                        <button class="btn-point" onclick="addPoints(1, 3)">+3</button>
-                    </div>
-                </div>
-                
-                <div class="team-footer-stats">
-                    <div class="foul-controls">
-                        <span class="stat-label">Faltas</span>
-                        <button class="btn-tiny" onclick="addFoul(1, -1)">-</button>
-                        <div class="dseg foul-val" id="foul-1-mov">0</div>
-                        <button class="btn-tiny" onclick="addFoul(1, 1)">+</button>
-                    </div>
-                    <div>
-                        <span class="stat-label">T.O</span>
-                        <div class="timeouts">
-                            <div class="dot" onclick="toggleDot(this, 't1-1')"></div>
-                            <div class="dot" onclick="toggleDot(this, 't1-2')"></div>
-                            <div class="dot" onclick="toggleDot(this, 't1-3')"></div>
-                        </div>
-                    </div>
+                <div class="team-name" contenteditable="true">LOCAL</div>
+                <div class="dseg score-val" id="score-1">0</div>
+                <div class="points-controls">
+                    <button class="btn-point" onclick="addPoints(1, -1)">-1</button>
+                    <button class="btn-point" onclick="addPoints(1, 1)">+1</button>
+                    <button class="btn-point" onclick="addPoints(1, 2)">+2</button>
+                    <button class="btn-point" onclick="addPoints(1, 3)">+3</button>
                 </div>
             </div>
 
+            <!-- Reloj de Posesión (24s / 14s) -->
             <div class="shot-clock-panel">
                 <div class="shot-label">POSESIÓN</div>
                 <div class="dseg shot-time" id="shot-time">24</div>
@@ -390,61 +338,42 @@
                     <button class="btn-shot" onclick="setShotClockBase(14)">14s</button>
                     
                     <button class="btn-shot-reset" onclick="restartCurrentShotClock()">
-                        <i class="fas fa-sync-alt"></i> Reiniciar Conteo
+                        <i class="fas fa-sync-alt"></i> Reiniciar
                     </button>
 
                     <button class="btn-shot-pause" onclick="pauseAll()">
                         <i class="fas fa-pause"></i> Pausar Todo
                     </button>
 
+                    <!-- NUEVO BOTÓN DE REANUDAR TODO -->
                     <button class="btn-shot-resume" onclick="resumeAll()">
                         <i class="fas fa-play"></i> Reanudar Todo
                     </button>
                 </div>
             </div>
 
+            <!-- Equipo R (Visita) -->
             <div class="team-panel team-2">
-                <div class="team-header-row">
-                    <div class="team-name" contenteditable="true">VISITA</div>
-                </div>
-                <div class="score-display-wrapper">
-                    <div class="dseg score-val" id="score-2">0</div>
-                    <div class="points-controls">
-                        <button class="btn-point" onclick="addPoints(2, 1)">+1</button>
-                        <button class="btn-point" onclick="addPoints(2, -1)">-1</button>
-                        <button class="btn-point" onclick="addPoints(2, 2)">+2</button>
-                        <button class="btn-point" onclick="addPoints(2, 3)">+3</button>
-                    </div>
-                </div>
-
-                <div class="team-footer-stats">
-                    <div class="foul-controls">
-                        <span class="stat-label">Faltas</span>
-                        <button class="btn-tiny" onclick="addFoul(2, -1)">-</button>
-                        <div class="dseg foul-val" id="foul-2-mov">0</div>
-                        <button class="btn-tiny" onclick="addFoul(2, 1)">+</button>
-                    </div>
-                    <div>
-                        <span class="stat-label">T.O</span>
-                        <div class="timeouts">
-                            <div class="dot" onclick="toggleDot(this, 't2-1')"></div>
-                            <div class="dot" onclick="toggleDot(this, 't2-2')"></div>
-                            <div class="dot" onclick="toggleDot(this, 't2-3')"></div>
-                        </div>
-                    </div>
+                <div class="team-name" contenteditable="true">VISITA</div>
+                <div class="dseg score-val" id="score-2">0</div>
+                <div class="points-controls">
+                    <button class="btn-point" onclick="addPoints(2, -1)">-1</button>
+                    <button class="btn-point" onclick="addPoints(2, 1)">+1</button>
+                    <button class="btn-point" onclick="addPoints(2, 2)">+2</button>
+                    <button class="btn-point" onclick="addPoints(2, 3)">+3</button>
                 </div>
             </div>
-
         </div>
 
-        <div class="footer desktop-footer-only">
+        <!-- === FOOTER (FALTAS) === -->
+        <div class="footer">
             <div class="stats-panel">
                 <div class="stat-group">
                     <span class="stat-label">T. Fuera</span>
                     <div class="timeouts">
-                        <div class="dot" id="t1-1" onclick="toggleDot(this, 't1-1')"></div>
-                        <div class="dot" id="t1-2" onclick="toggleDot(this, 't1-2')"></div>
-                        <div class="dot" id="t1-3" onclick="toggleDot(this, 't1-3')"></div>
+                        <div class="dot" onclick="toggleDot(this)"></div>
+                        <div class="dot" onclick="toggleDot(this)"></div>
+                        <div class="dot" onclick="toggleDot(this)"></div>
                     </div>
                 </div>
                 <div class="foul-controls">
@@ -464,9 +393,9 @@
                 </div>
                 <div class="stat-group">
                     <div class="timeouts">
-                        <div class="dot" id="t2-1" onclick="toggleDot(this, 't2-1')"></div>
-                        <div class="dot" id="t2-2" onclick="toggleDot(this, 't2-2')"></div>
-                        <div class="dot" id="t2-3" onclick="toggleDot(this, 't2-3')"></div>
+                        <div class="dot" onclick="toggleDot(this)"></div>
+                        <div class="dot" onclick="toggleDot(this)"></div>
+                        <div class="dot" onclick="toggleDot(this)"></div>
                     </div>
                     <span class="stat-label">T. Fuera</span>
                 </div>
@@ -474,25 +403,27 @@
         </div>
     </div>
 
+    <!-- === MODAL DE EDICIÓN === -->
     <div class="modal-overlay" id="editModal">
         <div class="modal-content">
             <h2><i class="fas fa-cog"></i> EDITAR PARTIDO</h2>
+            
             <div class="form-row">
                 <label>Tiempo (Min : Seg):</label>
                 <div>
-                    <input type="number" id="edit-min" min="0" max="99"> : 
-                    <input type="number" id="edit-sec" min="0" max="59">
+                    <input type="number" id="edit-min" min="0" max="99" style="width: 60px;"> : 
+                    <input type="number" id="edit-sec" min="0" max="59" style="width: 60px;">
                 </div>
             </div>
             <div class="form-row">
-                <label>Posesión (Seg):</label>
+                <label>Reloj de Posesión (Seg):</label>
                 <input type="number" id="edit-shot" min="0" max="99">
             </div>
             <div class="form-row">
                 <label>Periodo Actual:</label>
                 <input type="number" id="edit-period" min="1" max="9">
             </div>
-            <hr style="border-color: #333; margin: 10px 0;">
+            <hr style="border-color: #333; margin: 15px 0;">
             <div class="form-row">
                 <label>Puntos LOCAL:</label>
                 <input type="number" id="edit-score1" min="0">
@@ -501,9 +432,10 @@
                 <label>Puntos VISITA:</label>
                 <input type="number" id="edit-score2" min="0">
             </div>
+            
             <div class="modal-btns">
                 <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
-                <button class="btn-save" onclick="saveModal()">Guardar</button>
+                <button class="btn-save" onclick="saveModal()">Guardar Cambios</button>
             </div>
         </div>
     </div>
@@ -527,18 +459,11 @@
         const elShot = document.getElementById('shot-time');
         const playIcon = document.getElementById('play-icon');
 
-        // Sincroniza marcadores tanto para la versión de escritorio como la versión móvil
         function updateDisplays() {
             let m = Math.floor(state.timeSeconds / 60);
             let s = state.timeSeconds % 60;
             elTime.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
             elShot.innerText = state.shotClock.toString().padStart(2, '0');
-            
-            // Faltas duales espejo
-            document.getElementById('foul-1').innerText = state.foul1;
-            document.getElementById('foul-1-mov').innerText = state.foul1;
-            document.getElementById('foul-2').innerText = state.foul2;
-            document.getElementById('foul-2-mov').innerText = state.foul2;
         }
 
         function toggleTimer() {
@@ -549,6 +474,7 @@
             }
         }
 
+        /* PAUSAR TODO */
         function pauseAll() {
             if (state.isRunning) {
                 clearInterval(timerInterval);
@@ -558,6 +484,7 @@
             }
         }
 
+        /* REANUDAR TODO */
         function resumeAll() {
             if (!state.isRunning && state.timeSeconds > 0) {
                 timerInterval = setInterval(tick, 1000);
@@ -574,7 +501,7 @@
                 if (state.shotClock > 0) {
                     state.shotClock--;
                 } else if (state.shotClock === 0 && !state.shotBuzzerPlayed) {
-                    flashScreen('rgba(255,0,85,0.5)'); 
+                    flashScreen('rgba(255,0,85,0.6)'); 
                     state.shotBuzzerPlayed = true;
                 }
 
@@ -585,7 +512,7 @@
                     state.isRunning = false;
                     playIcon.className = "fas fa-play";
                     playIcon.parentElement.style.background = "#2e7d32";
-                    flashScreen('rgba(255,255,0,0.5)'); 
+                    flashScreen('rgba(255,255,0,0.6)'); 
                 }
             }
         }
@@ -614,21 +541,14 @@
         function addFoul(team, amount) {
             if (team === 1) {
                 state.foul1 = Math.max(0, state.foul1 + amount);
+                document.getElementById('foul-1').innerText = state.foul1;
             } else {
                 state.foul2 = Math.max(0, state.foul2 + amount);
+                document.getElementById('foul-2').innerText = state.foul2;
             }
-            updateDisplays();
         }
 
-        // Sincroniza los círculos de Time Out (tanto los de abajo en PC como los del panel móvil)
-        function toggleDot(element, dotId) {
-            const targets = document.querySelectorAll(`[id="${dotId}"], [onclick*="'${dotId}'"]`);
-            const targetState = !element.classList.contains('used');
-            targets.forEach(dot => {
-                if(targetState) dot.classList.add('used');
-                else dot.classList.remove('used');
-            });
-        }
+        function toggleDot(element) { element.classList.toggle('used'); }
 
         function flashScreen(color) {
             const board = document.getElementById('board');
@@ -638,7 +558,7 @@
         }
 
         function resetGame() {
-            if(confirm("¿Reiniciar el partido desde cero?")) {
+            if(confirm("¿Seguro que quieres reiniciar el partido desde cero?")) {
                 state.timeSeconds = 600;
                 state.shotClock = 24;
                 state.shotClockBase = 24;
@@ -652,6 +572,8 @@
                 document.getElementById('period-display').innerText = state.period;
                 document.getElementById('score-1').innerText = "0";
                 document.getElementById('score-2').innerText = "0";
+                document.getElementById('foul-1').innerText = "0";
+                document.getElementById('foul-2').innerText = "0";
                 document.querySelectorAll('.dot').forEach(dot => dot.classList.remove('used'));
                 
                 updateDisplays();
